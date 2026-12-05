@@ -33,9 +33,6 @@ data = [
     ["11", "5"],
 ]
 
-TMP_PATH = "/tmp/"
-
-
 class StatsService:
     def __init__(self):
         settings = get_settings()
