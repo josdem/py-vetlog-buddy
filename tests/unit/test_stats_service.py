@@ -18,6 +18,7 @@ from datetime import date
 import os
 
 from unittest.mock import MagicMock, patch
+from vetlog_buddy.shared.config import Settings
 from vetlog_buddy.stats.service import StatsService, data
 
 TMP_PATH = "/tmp/"
@@ -38,16 +39,18 @@ def mock_env_vars():
     ):
         yield
 
+
 def test_create_vaccines_report():
     """Test creating a vaccines report"""
 
+    settings = Settings()
     service = StatsService()
     service.logger = MagicMock()
     service.create_vaccines_report(data)
 
     # Check if the file was created
     today = date.today()
-    report_file = TMP_PATH + f"rabies-{today.strftime('%Y%m%d')}.csv"
+    report_file = settings.STATS_PATH + f"rabies-{today.strftime('%Y%m%d')}.csv"
     assert os.path.exists(report_file)
 
     # Check the content of the file
