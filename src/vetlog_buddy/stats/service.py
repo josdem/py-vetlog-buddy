@@ -16,6 +16,8 @@ import csv
 from datetime import date
 from logging import Logger
 
+from vetlog_buddy.shared.config import get_settings
+
 data = [
     ["Month", "Count"],
     ["01", "5"],
@@ -36,7 +38,9 @@ TMP_PATH = "/tmp/"
 
 class StatsService:
     def __init__(self):
+        settings = get_settings()
         self.logger = Logger("StatsService")
+        self.stats_path = settings.STATS_PATH
 
     def create_vaccines_report(self, data: list):
         self.logger.info("Creating vaccines report with %d rows", len(data))
@@ -44,7 +48,7 @@ class StatsService:
         today = date.today()
 
         with open(
-            TMP_PATH + f"rabies-{today.strftime('%Y%m%d')}.csv",
+            self.stats_path + f"rabies-{today.strftime('%Y%m%d')}.csv",
             mode="w",
             newline="",
             encoding="utf-8",
