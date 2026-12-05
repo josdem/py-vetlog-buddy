@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     DB_USER: str
     DB_PASSWORD: str
     FACTOR: float
+    STATS_PATH: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

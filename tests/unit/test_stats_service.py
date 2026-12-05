@@ -13,14 +13,30 @@
 #  limitations under the License
 
 import csv
+import pytest
 from datetime import date
 import os
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 from vetlog_buddy.stats.service import StatsService, data
 
 TMP_PATH = "/tmp/"
 
+
+@pytest.fixture
+def mock_env_vars():
+    with patch.dict(
+        os.environ,
+        {
+            "DB_HOST": "localhost",
+            "DB_NAME": "vetlog",
+            "DB_USER": "vetlogUser",
+            "DB_PASSWORD": "vetlogDB",
+            "FACTOR": "0.5",
+            "STATS_PATH": "/tmp/",
+        },
+    ):
+        yield
 
 def test_create_vaccines_report():
     """Test creating a vaccines report"""
