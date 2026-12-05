@@ -13,6 +13,7 @@
 #  limitations under the License
 
 import csv
+from datetime import date
 from logging import Logger
 
 data = [
@@ -40,8 +41,13 @@ class StatsService:
     def create_vaccines_report(self, data: list):
         self.logger.info("Creating vaccines report with %d rows", len(data))
 
+        today = date.today()
+
         with open(
-            TMP_PATH + "rabies-20261128.csv", mode="w", newline="", encoding="utf-8"
+            TMP_PATH + f"rabies-{today.strftime('%Y%m%d')}.csv",
+            mode="w",
+            newline="",
+            encoding="utf-8",
         ) as file:
             writer = csv.writer(file)
             writer.writerows(data)

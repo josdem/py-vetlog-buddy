@@ -13,6 +13,7 @@
 #  limitations under the License
 
 import csv
+from datetime import date
 import os
 
 from unittest.mock import MagicMock
@@ -29,7 +30,8 @@ def test_create_vaccines_report():
     service.create_vaccines_report(data)
 
     # Check if the file was created
-    report_file = TMP_PATH + "rabies-20261128.csv"
+    today = date.today()
+    report_file = TMP_PATH + f"rabies-{today.strftime('%Y%m%d')}.csv"
     assert os.path.exists(report_file)
 
     # Check the content of the file
