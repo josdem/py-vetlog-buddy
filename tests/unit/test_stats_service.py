@@ -40,7 +40,7 @@ def mock_env_vars():
         yield
 
 
-def test_create_vaccines_report():
+def test_create_vaccines_report(mock_env_vars):
     """Test creating a vaccines report"""
 
     settings = Settings()
