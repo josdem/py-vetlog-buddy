@@ -19,9 +19,24 @@ import os
 
 from unittest.mock import MagicMock, patch
 from vetlog_buddy.shared.config import Settings
-from vetlog_buddy.stats.service import StatsService, data
+from vetlog_buddy.stats.service import StatsService
 
 TMP_PATH = "/tmp/"
+
+data = [
+    ["Month", "Count"],
+    ["01", "5"],
+    ["02", "4"],
+    ["03", "5"],
+    ["04", "8"],
+    ["05", "3"],
+    ["06", "9"],
+    ["07", "12"],
+    ["08", "13"],
+    ["09", "9"],
+    ["10", "5"],
+    ["11", "5"],
+]
 
 
 @pytest.fixture
