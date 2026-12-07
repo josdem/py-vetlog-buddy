@@ -40,13 +40,13 @@ class StatsService:
         self.logger = Logger("StatsService")
         self.stats_path = settings.STATS_PATH
 
-    def create_vaccines_report(self, data: list):
+    def create_vaccines_report(self, name: str, data: list):
         self.logger.info("Creating vaccines report with %d rows", len(data))
 
         today = date.today()
 
         with open(
-            self.stats_path + f"rabies-{today.strftime('%Y%m%d')}.csv",
+            self.stats_path + f"{name}-{today.strftime('%Y%m%d')}.csv",
             mode="w",
             newline="",
             encoding="utf-8",

@@ -46,7 +46,7 @@ def test_create_vaccines_report(mock_env_vars):
     settings = Settings()
     service = StatsService()
     service.logger = MagicMock()
-    service.create_vaccines_report(data)
+    service.create_vaccines_report("rabies", data)
 
     # Check if the file was created
     today = date.today()
