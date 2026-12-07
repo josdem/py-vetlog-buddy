@@ -12,13 +12,31 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License
 
+import os
 from unittest.mock import MagicMock, patch
 from datetime import datetime
+
+import pytest
 
 from vetlog_buddy import main
 from vetlog_buddy.users.model import User
 from vetlog_buddy.pets.model import Pet
 from vetlog_buddy.vaccinations.model import Vaccination
+
+@pytest.fixture
+def mock_env_vars():
+    with patch.dict(
+        os.environ,
+        {
+            "DB_HOST": "localhost",
+            "DB_NAME": "vetlog",
+            "DB_USER": "vetlogUser",
+            "DB_PASSWORD": "vetlogDB",
+            "FACTOR": "0.5",
+            "STATS_PATH": "/tmp/",
+        },
+    ):
+        yield
 
 
 def deworming():
@@ -132,7 +150,7 @@ def test_vaccination_cli():
         )
 
 
-def test_generate_stats():
+def test_generate_stats(mock_env_vars):
     """Test generate_stats command wiring"""
     mock_session_cm = MagicMock()
 
@@ -140,6 +158,7 @@ def test_generate_stats():
         patch("vetlog_buddy.main.get_session", return_value=mock_session_cm),
         patch("vetlog_buddy.main.VaccinationRepository") as MockVaccinationRepository,
         patch("vetlog_buddy.main.VaccinationService") as MockVaccinationService,
+        patch("vetlog_buddy.main.StatsService") as MockStatsService,
     ):
         mock_session = MagicMock()
         mock_session_cm.__enter__.return_value = mock_session
@@ -147,6 +166,7 @@ def test_generate_stats():
             "01": 2,
             "02": 0,
         }
+        MockStatsService.return_value.create_vaccines_report.return_value = None
 
         main.generate_stats(year=2026, vaccine="Rabies")
 
@@ -159,7 +179,7 @@ def test_generate_stats():
         )
 
 
-def test_stats_cli():
+def test_stats_cli(mock_env_vars):
     """Test stats CLI command wiring"""
     mock_session_cm = MagicMock()
 
