@@ -14,6 +14,7 @@ env:
   VETLOG_USER: ${{ secrets.VETLOG_USER }}
   VETLOG_PASSWORD: ${{ secrets.VETLOG_PASSWORD }}
   FACTOR: ${{ secrets.FACTOR }}
+  STATS_PATH: ${{ secrets.STATS_PATH }}
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
 jobs:

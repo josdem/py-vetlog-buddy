@@ -16,6 +16,7 @@ import argparse
 
 from vetlog_buddy.shared.logger import Logger
 from vetlog_buddy.shared.database import get_session
+from vetlog_buddy.stats.service import StatsService
 from vetlog_buddy.users.repository import UserRepository
 from vetlog_buddy.users.services import UserService
 from vetlog_buddy.pets.repository import PetRepository
@@ -110,7 +111,9 @@ def generate_stats(year: int, vaccine: str):
     with get_session() as session:
         vacc_repo = VaccinationRepository(session)
         vacc_service = VaccinationService(vacc_repo)
+        stats_service = StatsService()
         stats = vacc_service.get_vaccines_by_month(year, vaccine)
+        stats_service.create_vaccines_report(vaccine, stats.items())
         for month, count in stats.items():
             logger.info("Month %s: %d %s vaccines applied", month, count, vaccine)
         return stats

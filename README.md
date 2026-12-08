@@ -26,6 +26,9 @@ cd py-vetlog-buddy
 
 ```sh
 uv sync
+
+# To include dev dependencies (e.g., for testing):
+uv sync --extra dev
 ```
 
 3. (Optional) Verify installation

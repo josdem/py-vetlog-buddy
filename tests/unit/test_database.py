@@ -33,6 +33,7 @@ def mock_db_env():
             "DB_USER": "vetlogUser",
             "DB_PASSWORD": "vetlogDB",
             "FACTOR": "0.5",
+            "STATS_PATH": "/tmp/",
         },
     ):
         yield

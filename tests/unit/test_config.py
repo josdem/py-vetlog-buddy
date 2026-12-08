@@ -31,6 +31,7 @@ def mock_env_vars():
             "DB_USER": "vetlogUser",
             "DB_PASSWORD": "vetlogDB",
             "FACTOR": "0.5",
+            "STATS_PATH": "/tmp/",
         },
     ):
         yield
@@ -43,6 +44,7 @@ def test_settings_loads_from_env(mock_env_vars):
     assert settings.DB_USER == "vetlogUser"
     assert settings.DB_PASSWORD == "vetlogDB"
     assert settings.FACTOR == 0.5
+    assert settings.STATS_PATH == "/tmp/"
 
 
 @pytest.fixture
