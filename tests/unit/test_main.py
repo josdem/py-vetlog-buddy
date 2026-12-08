@@ -23,6 +23,7 @@ from vetlog_buddy.users.model import User
 from vetlog_buddy.pets.model import Pet
 from vetlog_buddy.vaccinations.model import Vaccination
 
+
 @pytest.fixture
 def mock_env_vars():
     with patch.dict(

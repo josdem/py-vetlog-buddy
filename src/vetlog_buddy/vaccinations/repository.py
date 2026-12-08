@@ -70,7 +70,7 @@ class VaccinationRepository:
     def find_vaccines_by_month(self, year: int, vaccine: str) -> Sequence[datetime]:
         stmt = select(Vaccination.date).where(
             (Vaccination.status == VaccineStatus.APPLIED)
-            & (Vaccination.name == vaccine)
+            & (Vaccination.name.like(f"%{vaccine}%"))
             & (Vaccination.date.like(f"{year}-%"))
         )
         return self.session.exec(stmt).all()
