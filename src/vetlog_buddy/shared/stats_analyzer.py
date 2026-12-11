@@ -20,7 +20,7 @@ class StatsAnalyzer:
         biggest = None
 
         with open(file_path, newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)  # each row becomes a dict keyed by header
+            reader = csv.DictReader(f)
             for row in reader:
                 count = int(row["Count"])
                 if biggest is None or count > biggest:
