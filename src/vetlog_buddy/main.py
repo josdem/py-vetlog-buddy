@@ -122,8 +122,8 @@ def generate_stats(year: int, vaccine: str):
 def generate_stock():
     """Generate stock report"""
     stats_service = StatsService()
-    stock = stats_service.create_stock_report()  # Get the stock data
-    logger.info("Stock report generated: %s", stock)
+    stock = stats_service.create_stock_report()
+    logger.info("Stock report generated successfully with %d entries", len(stock))
     return stock
 
 

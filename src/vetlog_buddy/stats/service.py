@@ -21,6 +21,7 @@ from vetlog_buddy.shared.stats_analyzer import StatsAnalyzer
 
 VACCINES = ["Puppy", "C4CV", "C6CV", "Rabies", "TRICAT"]
 
+
 class StatsService:
     def __init__(self):
         settings = get_settings()
@@ -51,5 +52,15 @@ class StatsService:
                 self.stats_path + f"{vaccine}-{today}.csv"
             )
             stock.append([vaccine, max_count])
+
+        with open(
+            self.stats_path + f"Stock-{today}.csv",
+            mode="w",
+            newline="",
+            encoding="utf-8",
+        ) as file:
+            writer = csv.writer(file)
+            writer.writerow((["Vaccine", "Count"]))
+            writer.writerows(stock)
 
         return stock
