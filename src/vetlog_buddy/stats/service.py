@@ -45,9 +45,9 @@ class StatsService:
     def create_stock_report(self) -> list:
         stock = []
         today = date.today().strftime("%Y%m%d")
-        puppy = self.stats_analyzer.get_vaccine_max_count(
+        max_puppy = self.stats_analyzer.get_vaccine_max_count(
             self.stats_path + f"Puppy-{today}.csv"
         )
-        stock.append(["Puppy", puppy])
+        stock.append(["Puppy", max_puppy])
 
         return stock

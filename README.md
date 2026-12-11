@@ -56,6 +56,9 @@ uv run dewormings
 
 # Display how many rabies vaccines we applied by month
 uv run stats --year {year} --vaccine {vaccine_name}
+
+# Generate vaccines stock
+uv run stock
 ```
 
 **Test**
