@@ -24,7 +24,6 @@ from vetlog_buddy.stats.service import StatsService
 TMP_PATH = "/tmp/"
 
 data = [
-    ["Month", "Count"],
     ["01", "5"],
     ["02", "4"],
     ["03", "5"],
@@ -72,7 +71,7 @@ def test_create_vaccines_report(mock_env_vars):
     with open(report_file, mode="r", encoding="utf-8") as file:
         reader = csv.reader(file)
         rows = list(reader)
-        assert rows == data
+        assert rows == [["Month", "Count"]] + data
 
     # Check if the logger was called
     service.logger.info.assert_called_once_with(
