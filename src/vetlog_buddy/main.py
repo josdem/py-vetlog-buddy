@@ -119,6 +119,14 @@ def generate_stats(year: int, vaccine: str):
         return stats
 
 
+def generate_stock():
+    """Generate stock report"""
+    stats_service = StatsService()
+    stock = stats_service.create_stock_report()  # Get the stock data
+    logger.info("Stock report generated: %s", stock)
+    return stock
+
+
 def stats_cli():
     """CLI entry point for generating vaccination stats"""
     parser = argparse.ArgumentParser()

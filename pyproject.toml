@@ -30,6 +30,7 @@ remove_invalid = "vetlog_buddy.main:remove_invalid_users"
 vaccines = "vetlog_buddy.main:vaccinations_cli"
 dewormings = "vetlog_buddy.main:dewormings"
 stats = "vetlog_buddy.main:stats_cli"
+stock = "vetlog_buddy.main:generate_stock"
 version = "vetlog_buddy.main:version_check"
 
 [build-system]

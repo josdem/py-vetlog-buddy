@@ -13,21 +13,16 @@
 #  limitations under the License
 
 import csv
-from datetime import date
-from vetlog_buddy.shared.config import get_settings
 
 
 class StatsAnalyzer:
-    def __init__(self):
-        settings = get_settings()
-        self.stats_path = settings.STATS_PATH
+    def get_vaccine_max_count(self, file_path: str) -> int:
+        biggest = None
 
-    def get_vaccine_max_count(self, name: str) -> int:
-        today = date.today().strftime("%Y%m%d")
-
-        with open(
-            self.stats_path + f"{name}-{today}.csv", newline="", encoding="utf-8"
-        ) as f:
+        with open(file_path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)  # each row becomes a dict keyed by header
             for row in reader:
-                self.logger.info("Row: %s", row.items())
+                count = int(row["Count"])
+                if biggest is None or count > biggest:
+                    biggest = count
+        return biggest
