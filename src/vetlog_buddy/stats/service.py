@@ -19,6 +19,7 @@ from logging import Logger
 from vetlog_buddy.shared.config import get_settings
 from vetlog_buddy.shared.stats_analyzer import StatsAnalyzer
 
+VACCINES = ["Puppy", "C4CV", "C6CV", "Rabies", "TRICAT"]
 
 class StatsService:
     def __init__(self):
@@ -45,9 +46,10 @@ class StatsService:
     def create_stock_report(self) -> list:
         stock = []
         today = date.today().strftime("%Y%m%d")
-        max_puppy = self.stats_analyzer.get_vaccine_max_count(
-            self.stats_path + f"Puppy-{today}.csv"
-        )
-        stock.append(["Puppy", max_puppy])
+        for vaccine in VACCINES:
+            max_count = self.stats_analyzer.get_vaccine_max_count(
+                self.stats_path + f"{vaccine}-{today}.csv"
+            )
+            stock.append([vaccine, max_count])
 
         return stock
