@@ -30,7 +30,7 @@ def test_get_vaccine_max_count():
     ]
 
     path = Path(f"{TMP_PATH}test_vaccine.csv")
-    with path.open("x", encoding="utf-8") as f:
+    with path.open("w", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerows(csv_content)
 
