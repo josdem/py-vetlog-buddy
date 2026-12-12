@@ -14,19 +14,26 @@
 
 from vetlog_buddy.shared.stats_analyzer import StatsAnalyzer
 
-TMP_PATH = "/tmp"
+import csv
+from pathlib import Path
+
+TMP_PATH = "/tmp/"
 
 
-def test_get_vaccine_max_count(tmp_path):
+def test_get_vaccine_max_count():
     # Create a temporary CSV file with test data
-    csv_content = """Vaccine,Count
-    Vaccine A,10
-    Vaccine B,20
-    Vaccine C,15
-    """
-    csv_file = TMP_PATH / "test_vaccines.csv"
-    csv_file.write_text(csv_content)
+    csv_content = [
+        ["Vaccine", "Count"],
+        ["Vaccine A", "10"],
+        ["Vaccine B", "20"],
+        ["Vaccine C", "15"],
+    ]
+
+    path = Path(f"{TMP_PATH}test_vaccine.csv")
+    with path.open("x", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerows(csv_content)
 
     analyzer = StatsAnalyzer()
-    max_count = analyzer.get_vaccine_max_count(str(csv_file))
+    max_count = analyzer.get_vaccine_max_count(str(path))
     assert max_count == 20
