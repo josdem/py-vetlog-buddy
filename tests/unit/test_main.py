@@ -314,6 +314,17 @@ def test_list_dewormings_no_duplicate_events_when_pet_in_both_lists():
         mock_pet_service.create_deworming.call_once_with(outdoor_pet)
 
 
+def test_generate_stock():
+    """Test generate stock command wiring"""
+
+    with (
+        patch("vetlog_buddy.main.StatsService") as MockStatsService,
+    ):
+        main.generate_stock()
+
+        MockStatsService.assert_called_once()
+
+
 def test_version_check(capsys):
     """Test version check output"""
     main.version_check()

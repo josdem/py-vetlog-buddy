@@ -17,11 +17,15 @@ from datetime import date
 from logging import Logger
 
 from vetlog_buddy.shared.config import get_settings
+from vetlog_buddy.shared.stats_analyzer import StatsAnalyzer
+
+VACCINES = ["Puppy", "C4CV", "C6CV", "Rabies", "TRICAT"]
 
 
 class StatsService:
     def __init__(self):
         settings = get_settings()
+        self.stats_analyzer = StatsAnalyzer()
         self.logger = Logger("StatsService")
         self.stats_path = settings.STATS_PATH
 
@@ -39,3 +43,24 @@ class StatsService:
             writer = csv.writer(file)
             writer.writerow((["Month", "Count"]))
             writer.writerows(data)
+
+    def create_stock_report(self) -> list:
+        stock = []
+        today = date.today().strftime("%Y%m%d")
+        for vaccine in VACCINES:
+            max_count = self.stats_analyzer.get_vaccine_max_count(
+                self.stats_path + f"{vaccine}-{today}.csv"
+            )
+            stock.append([vaccine, max_count])
+
+        with open(
+            self.stats_path + f"Stock-{today}.csv",
+            mode="w",
+            newline="",
+            encoding="utf-8",
+        ) as file:
+            writer = csv.writer(file)
+            writer.writerow((["Vaccine", "Count"]))
+            writer.writerows(stock)
+
+        return stock
