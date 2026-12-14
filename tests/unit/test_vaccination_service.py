@@ -257,3 +257,28 @@ def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
     mock_repo.create.assert_called_once_with(
         pet.id, VaccineType.GROOMING, VaccineStatus.NEW
     )
+
+
+def test_should_not_create_existing_pending_grooming(service, mock_repo, mock_pet_repo):
+    """Do not create grooming record if pet is inactive"""
+    pet = Pet(
+        id=4,
+        name="Cremita",
+        birth_date=datetime.now() - timedelta(weeks=20),
+        status="INACTIVE",
+    )
+    mock_repo.find_pending_groomings.return_value = [
+        Vaccination(
+            id=1,
+            pet_id=4,
+            name="GROOMING",
+            date=datetime.now() - timedelta(days=20),
+            status="APPLIED",
+        )
+    ]
+
+    mock_pet_repo.find_by_id.return_value = pet
+
+    service.create_grooming()
+
+    mock_repo.create.assert_not_called()
