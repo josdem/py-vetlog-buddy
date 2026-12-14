@@ -105,3 +105,11 @@ class VaccinationService:
         self.vaccination_repository.create(
             pet.id, VaccineType.DEWORMING, VaccineStatus.NEW
         )
+
+    def create_grooming(self):
+        """Get all pets with grooming applied since three months ago or more"""
+        pets = self.pet_repository.find_pets_with_grooming_applied()
+        for pet in pets:
+            self.vaccination_repository.create(
+                pet.id, VaccineType.GROOMING, VaccineStatus.NEW
+            )
