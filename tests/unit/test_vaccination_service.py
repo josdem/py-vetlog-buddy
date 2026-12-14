@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from unittest.mock import MagicMock
 
 from vetlog_buddy.pets.model import Pet
-from vetlog_buddy.vaccinations.model import Vaccination, VaccineStatus
+from vetlog_buddy.vaccinations.model import Vaccination, VaccineStatus, VaccineType
 from vetlog_buddy.vaccinations.services import VaccinationService
 
 
@@ -230,3 +230,30 @@ def test_should_not_create_existing_pending_vaccinations(
     service.create_vaccination(pet)
 
     mock_repo.create.assert_not_called()
+
+
+def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
+    """Create grooming record for a pet"""
+    pet = Pet(
+        id=4,
+        name="Cremita",
+        birth_date=datetime.now() - timedelta(weeks=20),
+        status="OWNED",
+    )
+    mock_repo.find_pending_groomings.return_value = [
+        Vaccination(
+            id=1,
+            pet_id=4,
+            name="GROOMING",
+            date=datetime.now() - timedelta(days=100),
+            status="APPLIED",
+        )
+    ]
+
+    mock_pet_repo.find_by_id.return_value = pet
+
+    service.create_grooming()
+
+    mock_repo.create.assert_called_once_with(
+        pet.id, VaccineType.GROOMING, VaccineStatus.NEW
+    )
