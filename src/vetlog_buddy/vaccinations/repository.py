@@ -74,3 +74,11 @@ class VaccinationRepository:
             & (Vaccination.date.like(f"{year}-%"))
         )
         return self.session.exec(stmt).all()
+
+    def find_pending_groomings(self) -> Sequence[Vaccination]:
+        stmt = select(Vaccination).where(
+            (Vaccination.status == VaccineStatus.APPLIED)
+            & (Vaccination.name == VaccineType.GROOMING)
+            & (Vaccination.date <= datetime.now() - timedelta(days=30 * 3))
+        )
+        return self.session.exec(stmt).all()
