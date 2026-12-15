@@ -105,3 +105,17 @@ class VaccinationService:
         self.vaccination_repository.create(
             pet.id, VaccineType.DEWORMING, VaccineStatus.NEW
         )
+
+    def create_grooming(self):
+        """Get all pets with grooming applied since three months ago or more"""
+        pending_groomings = self.vaccination_repository.find_pending_groomings()
+        for grooming in pending_groomings:
+            pet = self.pet_repository.find_by_id(grooming.pet_id)
+            if pet is None or pet.status in EXCLUDED_STATUSES:
+                self.logger.info(
+                    f"Pet {pet.name} (ID: {pet.id}) is not eligible for grooming"
+                )
+                continue
+            self.vaccination_repository.create(
+                pet.id, VaccineType.GROOMING, VaccineStatus.NEW
+            )

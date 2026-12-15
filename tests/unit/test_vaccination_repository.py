@@ -133,3 +133,44 @@ def test_delete_applied_dewormings():
     session.exec.assert_called_once()
     session.delete.assert_called_once_with(vaccination)
     session.commit.assert_called_once()
+
+
+def test_find_pending_groomings():
+    session = MagicMock(spec=Session)
+    repository = VaccinationRepository(session)
+
+    # Create a vaccination with status "APPLIED" and date 4 months ago
+    vaccination = Vaccination(
+        id=1,
+        pet_id=1,
+        name="Grooming",
+        date=datetime.now() - timedelta(days=30 * 4),  # 4 months ago
+        status="APPLIED",
+    )
+    session.exec.return_value.all.return_value = [vaccination]
+
+    before_cutoff = datetime.now() - timedelta(days=30 * 3)
+    pending_groomings = repository.find_pending_groomings()
+    after_cutoff = datetime.now() - timedelta(days=30 * 3)
+
+    session.exec.assert_called_once()
+    statement = session.exec.call_args.args[0]
+    compiled_statement = statement.compile()
+    statement_text = str(compiled_statement)
+
+    assert "status" in statement_text
+    assert "date" in statement_text
+    assert "name" in statement_text
+    assert any(value == "APPLIED" for value in compiled_statement.params.values())
+    assert any(value == "Grooming" for value in compiled_statement.params.values())
+
+    datetime_params = [
+        value
+        for value in compiled_statement.params.values()
+        if isinstance(value, datetime)
+    ]
+    assert len(datetime_params) == 1
+    assert before_cutoff <= datetime_params[0] <= after_cutoff
+    assert len(pending_groomings) == 1
+    assert pending_groomings[0].id == vaccination.id
+    assert pending_groomings[0].status == "APPLIED"
