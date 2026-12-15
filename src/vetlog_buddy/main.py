@@ -93,6 +93,14 @@ def dewormings():
             logger.info(f"Pet {pet.name} (ID: {pet.id}) needs deworming")
 
 
+def groomings():
+    with get_session() as session:
+        pet_repo = PetRepository(session)
+        vacc_repo = VaccinationRepository(session)
+        vacc_service = VaccinationService(vacc_repo, pet_repo)
+        vacc_service.create_grooming()
+
+
 def vaccinations_cli():
     """CLI entry point for create vaccinations"""
     parser = argparse.ArgumentParser()
