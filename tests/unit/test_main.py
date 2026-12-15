@@ -325,6 +325,29 @@ def test_generate_stock():
         MockStatsService.assert_called_once()
 
 
+def test_groomings():
+    """Test groomings command wiring"""
+    mock_session_cm = MagicMock()
+
+    with (
+        patch("vetlog_buddy.main.get_session", return_value=mock_session_cm),
+        patch("vetlog_buddy.main.PetRepository") as MockPetRepository,
+        patch("vetlog_buddy.main.VaccinationRepository") as MockVaccinationRepository,
+        patch("vetlog_buddy.main.VaccinationService") as MockVaccinationService,
+    ):
+        mock_session = MagicMock()
+        mock_session_cm.__enter__.return_value = mock_session
+
+        main.groomings()
+
+        MockPetRepository.assert_called_once_with(mock_session)
+        MockVaccinationRepository.assert_called_once_with(mock_session)
+        MockVaccinationService.assert_called_once_with(
+            MockVaccinationRepository.return_value, MockPetRepository.return_value
+        )
+        MockVaccinationService.return_value.create_grooming.assert_called_once_with()
+
+
 def test_version_check(capsys):
     """Test version check output"""
     main.version_check()
