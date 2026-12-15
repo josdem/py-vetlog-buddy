@@ -92,8 +92,7 @@ def test_create_stock_report(mock_env_vars):
     stock = service.create_stock_report()
 
     # Check if the file was created
-    today = date.today()
-    report_file = settings.STATS_PATH + f"Stock-{today.strftime('%Y%m%d')}.csv"
+    report_file = settings.STATS_PATH + "Stock.csv"
     assert os.path.exists(report_file)
 
     # Check the content of the file

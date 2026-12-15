@@ -54,7 +54,7 @@ class StatsService:
             stock.append([vaccine, max_count])
 
         with open(
-            self.stats_path + f"Stock-{today}.csv",
+            self.stats_path + "Stock.csv",
             mode="w",
             newline="",
             encoding="utf-8",
