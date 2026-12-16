@@ -54,6 +54,9 @@ uv run vaccines --id {pet_id}
 # Create deworming records
 uv run dewormings
 
+# Create grooming records
+uv run groomings
+
 # Display how many rabies vaccines we applied by month
 uv run stats --year {year} --vaccine {vaccine_name}
 
