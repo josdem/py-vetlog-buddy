@@ -101,12 +101,14 @@ class VaccinationService:
 
     def create_deworming(self, pet: Pet):
         """Create a deworming record for a pet"""
-        self.vaccination_repository.delete_applied_dewormings(pet.id)
+        self.vaccination_repository.delete_applied_vaccinations(
+            pet.id, VaccineType.DEWORMING
+        )
         self.vaccination_repository.create(
             pet.id, VaccineType.DEWORMING, VaccineStatus.NEW
         )
 
-    def create_grooming(self):
+    def create_grooming(self, pet: Pet):
         """Get all pets with grooming applied since three months ago or more"""
         pending_groomings = self.vaccination_repository.find_pending_groomings()
         for grooming in pending_groomings:
@@ -116,6 +118,9 @@ class VaccinationService:
                     f"Pet {pet.name} (ID: {pet.id}) is not eligible for grooming"
                 )
                 continue
+            self.vaccination_repository.delete_applied_vaccinations(
+                pet.id, VaccineType.GROOMING
+            )
             self.logger.info(f"Pet {pet.name} (ID: {pet.id}) needs grooming")
             self.vaccination_repository.create(
                 pet.id,

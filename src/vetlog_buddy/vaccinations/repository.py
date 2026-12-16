@@ -57,10 +57,10 @@ class VaccinationRepository:
         )
         return self.session.exec(stmt).all()
 
-    def delete_applied_dewormings(self, pet_id: int):
+    def delete_applied_vaccinations(self, pet_id: int, vaccine_type: VaccineType):
         stmt = select(Vaccination).where(
             (Vaccination.status == VaccineStatus.APPLIED)
-            & (Vaccination.name == VaccineType.DEWORMING)
+            & (Vaccination.name == vaccine_type)
             & (Vaccination.pet_id == pet_id)
         )
 
