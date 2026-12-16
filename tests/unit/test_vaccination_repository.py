@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 from sqlmodel import Session
 
-from vetlog_buddy.vaccinations.model import Vaccination, VaccineStatus
+from vetlog_buddy.vaccinations.model import Vaccination, VaccineStatus, VaccineType
 from vetlog_buddy.vaccinations.repository import VaccinationRepository
 
 
@@ -128,7 +128,7 @@ def test_delete_applied_dewormings():
 
     session.exec.return_value.all.return_value = [vaccination]
 
-    repository.delete_applied_dewormings(1)
+    repository.delete_applied_vaccinations(1, VaccineType.DEWORMING)
 
     session.exec.assert_called_once()
     session.delete.assert_called_once_with(vaccination)
