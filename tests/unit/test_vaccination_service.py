@@ -234,6 +234,7 @@ def test_should_not_create_existing_pending_vaccinations(
 
 def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
     """Create grooming record for a pet"""
+    grooming_date = datetime.now() - timedelta(days=100)
     pet = Pet(
         id=4,
         name="Cremita",
@@ -245,7 +246,7 @@ def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
             id=1,
             pet_id=4,
             name="GROOMING",
-            date=datetime.now() - timedelta(days=100),
+            date=grooming_date,
             status="APPLIED",
         )
     ]
@@ -255,7 +256,7 @@ def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
     service.create_grooming()
 
     mock_repo.create.assert_called_once_with(
-        pet.id, VaccineType.GROOMING, VaccineStatus.NEW
+        pet.id, VaccineType.GROOMING, date=grooming_date, status=VaccineStatus.NEW
     )
 
 

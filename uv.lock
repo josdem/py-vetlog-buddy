@@ -594,7 +594,7 @@ wheels = [
 
 [[package]]
 name = "vetlog-buddy"
-version = "1.6.6"
+version = "1.6.7"
 source = { editable = "." }
 dependencies = [
     { name = "coverage" },

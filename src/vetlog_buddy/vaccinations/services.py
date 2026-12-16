@@ -117,5 +117,8 @@ class VaccinationService:
                 )
                 continue
             self.vaccination_repository.create(
-                pet.id, VaccineType.GROOMING, VaccineStatus.NEW
+                pet.id,
+                VaccineType.GROOMING,
+                date=grooming.date,
+                status=VaccineStatus.NEW,
             )

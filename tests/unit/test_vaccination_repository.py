@@ -84,7 +84,7 @@ def test_create_pending_vaccination():
     session = MagicMock(spec=Session)
     repository = VaccinationRepository(session)
 
-    repository.create(1, "TRICAT", VaccineStatus.PENDING)
+    repository.create(1, "TRICAT", date=datetime.now(), status=VaccineStatus.PENDING)
 
     added_vaccination = session.add.call_args.args[0]
     assert added_vaccination.status == "PENDING"
@@ -174,3 +174,5 @@ def test_find_pending_groomings():
     assert len(pending_groomings) == 1
     assert pending_groomings[0].id == vaccination.id
     assert pending_groomings[0].status == "APPLIED"
+    assert pending_groomings[0].name == "Grooming"
+    assert pending_groomings[0].date == vaccination.date

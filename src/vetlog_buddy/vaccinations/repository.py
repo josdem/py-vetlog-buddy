@@ -25,10 +25,14 @@ class VaccinationRepository:
         self.session = session
 
     def create(
-        self, pet_id: int, vaccine_name: str, status: VaccineStatus = VaccineStatus.NEW
+        self,
+        pet_id: int,
+        vaccine_name: str,
+        date=datetime.now(),
+        status: VaccineStatus = VaccineStatus.NEW,
     ) -> Vaccination:
         vaccination = Vaccination(
-            pet_id=pet_id, name=vaccine_name, date=datetime.now(), status=status
+            pet_id=pet_id, name=vaccine_name, date=date, status=status
         )
         self.session.add(vaccination)
         self.session.commit()
