@@ -255,7 +255,7 @@ def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
 
     mock_pet_repo.find_by_id.return_value = pet
 
-    service.create_grooming(pet)
+    service.create_grooming()
 
     mock_repo.create.assert_called_once_with(
         pet.id, VaccineType.GROOMING, date=grooming_date, status=VaccineStatus.NEW
@@ -282,6 +282,6 @@ def test_should_not_create_existing_pending_grooming(service, mock_repo, mock_pe
 
     mock_pet_repo.find_by_id.return_value = pet
 
-    service.create_grooming(pet)
+    service.create_grooming()
 
     mock_repo.create.assert_not_called()

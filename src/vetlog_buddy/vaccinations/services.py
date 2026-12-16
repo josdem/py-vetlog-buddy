@@ -108,7 +108,7 @@ class VaccinationService:
             pet.id, VaccineType.DEWORMING, VaccineStatus.NEW
         )
 
-    def create_grooming(self, pet: Pet):
+    def create_grooming(self):
         """Get all pets with grooming applied since three months ago or more"""
         pending_groomings = self.vaccination_repository.find_pending_groomings()
         for grooming in pending_groomings:
