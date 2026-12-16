@@ -116,6 +116,7 @@ class VaccinationService:
                     f"Pet {pet.name} (ID: {pet.id}) is not eligible for grooming"
                 )
                 continue
+            self.logger.info(f"Pet {pet.name} (ID: {pet.id}) needs grooming")
             self.vaccination_repository.create(
                 pet.id,
                 VaccineType.GROOMING,
