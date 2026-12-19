@@ -105,7 +105,7 @@ class VaccinationService:
             pet.id, VaccineType.DEWORMING
         )
         self.vaccination_repository.create(
-            pet.id, VaccineType.DEWORMING, VaccineStatus.NEW
+            pet.id, VaccineType.DEWORMING, date=datetime.now(), status=VaccineStatus.NEW
         )
 
     def create_grooming(self):

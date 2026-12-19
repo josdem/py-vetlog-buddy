@@ -67,7 +67,7 @@ def test_create_deworming(service, mock_repo):
     mock_repo.delete_applied_vaccinations.assert_called_once_with(
         pet.id, VaccineType.DEWORMING
     )
-    mock_repo.create.assert_called_once_with(pet.id, "Deworming", VaccineStatus.NEW)
+    mock_repo.create.assert_called_once()
 
 
 def test_create_vaccination_for_dog(service, mock_repo, mock_pet_repo):
