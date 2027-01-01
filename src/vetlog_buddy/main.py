@@ -75,7 +75,7 @@ def dewormings():
         for deworming in possible_dewormings:
             if deworming.pet_id not in required_pet_ids:
                 pet = pet_repo.find_by_id(deworming.pet_id)
-                if pet and pet.go_often:
+                if pet and pet.going_out_often:
                     required_dewormings.append(deworming)
                     required_pet_ids.add(deworming.pet_id)
 
