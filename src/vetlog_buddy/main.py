@@ -114,13 +114,13 @@ def vaccinations_cli():
     vaccines(id=args.id)
 
 
-def generate_stats(year: int, vaccine: str):
-    """Generate monthly vaccination stats"""
+def generate_stats(vaccine: str):
+    """Generate monthly vaccination stats for the last 12 months"""
     with get_session() as session:
         vacc_repo = VaccinationRepository(session)
         vacc_service = VaccinationService(vacc_repo)
         stats_service = StatsService()
-        stats = vacc_service.get_vaccines_by_month(year, vaccine)
+        stats = vacc_service.get_vaccines_by_month(vaccine)
         stats_service.create_vaccines_report(vaccine, stats.items())
         for month, count in stats.items():
             logger.info("Month %s: %d %s vaccines applied", month, count, vaccine)
@@ -139,19 +139,13 @@ def stats_cli():
     """CLI entry point for generating vaccination stats"""
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--year",
-        type=int,
-        required=True,
-        help="Year to generate vaccination stats for",
-    )
-    parser.add_argument(
         "--vaccine",
         type=str,
         required=True,
         help="Vaccine type to generate stats for (e.g., 'Rabies')",
     )
     args = parser.parse_args()
-    generate_stats(year=args.year, vaccine=args.vaccine)
+    generate_stats(vaccine=args.vaccine)
 
 
 def version_check():

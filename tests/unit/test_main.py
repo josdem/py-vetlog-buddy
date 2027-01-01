@@ -169,14 +169,14 @@ def test_generate_stats(mock_env_vars):
         }
         MockStatsService.return_value.create_vaccines_report.return_value = None
 
-        main.generate_stats(year=2026, vaccine="Rabies")
+        main.generate_stats(vaccine="Rabies")
 
         MockVaccinationRepository.assert_called_once_with(mock_session)
         MockVaccinationService.assert_called_once_with(
             MockVaccinationRepository.return_value
         )
         MockVaccinationService.return_value.get_vaccines_by_month.assert_called_once_with(
-            2026, "Rabies"
+            "Rabies"
         )
 
 
@@ -185,7 +185,7 @@ def test_stats_cli(mock_env_vars):
     mock_session_cm = MagicMock()
 
     with (
-        patch("sys.argv", ["app.py", "--year", "2026", "--vaccine", "Rabies"]),
+        patch("sys.argv", ["app.py", "--vaccine", "Rabies"]),
         patch("vetlog_buddy.main.get_session", return_value=mock_session_cm),
         patch("vetlog_buddy.main.VaccinationRepository") as MockVaccinationRepository,
         patch("vetlog_buddy.main.VaccinationService") as MockVaccinationService,
@@ -204,8 +204,19 @@ def test_stats_cli(mock_env_vars):
             MockVaccinationRepository.return_value
         )
         MockVaccinationService.return_value.get_vaccines_by_month.assert_called_once_with(
-            2026, "Rabies"
+            "Rabies"
         )
+
+
+def test_stats_cli_rejects_year_argument():
+    """The stats command no longer accepts a year; it always uses the last 12 months"""
+    with (
+        patch("sys.argv", ["app.py", "--year", "2026", "--vaccine", "Rabies"]),
+        pytest.raises(SystemExit) as exc_info,
+    ):
+        main.stats_cli()
+
+    assert exc_info.value.code == 2
 
 
 def test_pending_dewormings():

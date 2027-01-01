@@ -57,8 +57,8 @@ uv run dewormings
 # Create grooming records
 uv run groomings
 
-# Display how many rabies vaccines we applied by month
-uv run stats --year {year} --vaccine {vaccine_name}
+# Display how many rabies vaccines we applied by month over the last 12 months
+uv run stats --vaccine {vaccine_name}
 
 # Generate vaccines stock
 uv run stock

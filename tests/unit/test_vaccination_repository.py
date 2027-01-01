@@ -135,6 +135,36 @@ def test_delete_applied_dewormings():
     session.commit.assert_called_once()
 
 
+def test_find_vaccines_by_month_filters_by_since_date():
+    session = MagicMock(spec=Session)
+    repository = VaccinationRepository(session)
+
+    vaccination = Vaccination(
+        id=1,
+        pet_id=1,
+        name="Rabies",
+        date=datetime(2025, 8, 9),
+        status="APPLIED",
+    )
+    session.exec.return_value.all.return_value = [vaccination]
+
+    since = datetime(2025, 2, 1)
+    results = repository.find_vaccines_by_month("Rabies", since)
+
+    session.exec.assert_called_once()
+    statement = session.exec.call_args.args[0]
+    compiled_statement = statement.compile()
+    statement_text = str(compiled_statement)
+
+    assert "status" in statement_text
+    assert "date" in statement_text
+    assert "name" in statement_text
+    assert any(value == "APPLIED" for value in compiled_statement.params.values())
+    assert any(value == "%Rabies%" for value in compiled_statement.params.values())
+    assert any(value == since for value in compiled_statement.params.values())
+    assert results == [vaccination]
+
+
 def test_find_pending_groomings():
     session = MagicMock(spec=Session)
     repository = VaccinationRepository(session)

@@ -81,14 +81,19 @@ class VaccinationService:
         """Return pending dewormings"""
         return self.vaccination_repository.find_pending_dewormings(months)
 
-    def get_vaccines_by_month(self, year: int, vaccine: str) -> dict:
+    def get_vaccines_by_month(self, vaccine: str) -> dict:
         """
-        Returns a dictionary with months as keys and the count of applied vaccines as values.
+        Returns a dictionary with months as keys and the count of applied vaccines as values
+        for the last 12 months, including the current month.
         Initializes all 12 months with 0 counts to ensure a complete dataset.
         """
         monthly_counts = {f"{i:02d}": 0 for i in range(1, 13)}
 
-        results = self.vaccination_repository.find_vaccines_by_month(year, vaccine)
+        now = datetime.now()
+        months_since_epoch = now.year * 12 + (now.month - 1) - 11
+        since = datetime(months_since_epoch // 12, months_since_epoch % 12 + 1, 1)
+
+        results = self.vaccination_repository.find_vaccines_by_month(vaccine, since)
 
         for date_obj in results:
             # Assuming date_obj is a datetime object or string. Adjust extraction if needed:

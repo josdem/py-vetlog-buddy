@@ -12,7 +12,6 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License
 
-
 from typing import Sequence
 from datetime import datetime, timedelta
 from sqlmodel import Session, select
@@ -71,11 +70,13 @@ class VaccinationRepository:
 
         self.session.commit()
 
-    def find_vaccines_by_month(self, year: int, vaccine: str) -> Sequence[datetime]:
+    def find_vaccines_by_month(
+        self, vaccine: str, since: datetime
+    ) -> Sequence[datetime]:
         stmt = select(Vaccination.date).where(
             (Vaccination.status == VaccineStatus.APPLIED)
             & (Vaccination.name.like(f"%{vaccine}%"))
-            & (Vaccination.date.like(f"{year}-%"))
+            & (Vaccination.date >= since)
         )
         return self.session.exec(stmt).all()
 
