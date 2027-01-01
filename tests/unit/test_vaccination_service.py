@@ -15,7 +15,7 @@
 import pytest
 
 from datetime import datetime, timedelta
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from vetlog_buddy.pets.model import Pet
 from vetlog_buddy.vaccinations.model import Vaccination, VaccineStatus, VaccineType
@@ -232,6 +232,43 @@ def test_should_not_create_existing_pending_vaccinations(
     service.create_vaccination(pet)
 
     mock_repo.create.assert_not_called()
+
+
+def test_get_vaccines_by_month_counts_last_12_months(service, mock_repo):
+    """Count applied vaccines from the last 12 months, including the current month"""
+
+    class FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 1, 15, 12, 0)
+
+    mock_repo.find_vaccines_by_month.return_value = [
+        datetime(2025, 2, 3),
+        datetime(2025, 8, 9),
+        datetime(2025, 8, 20),
+        datetime(2026, 1, 2),
+    ]
+
+    with patch("vetlog_buddy.vaccinations.services.datetime", FixedDatetime):
+        result = service.get_vaccines_by_month("Rabies")
+
+    mock_repo.find_vaccines_by_month.assert_called_once_with(
+        "Rabies", datetime(2025, 2, 1)
+    )
+    assert result == {
+        "01": 1,
+        "02": 1,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 2,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+    }
 
 
 def test_should_create_pendding_grooming(service, mock_repo, mock_pet_repo):
